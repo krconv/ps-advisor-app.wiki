@@ -32,7 +32,7 @@ This directory contains the tools needed to talk to the local database, which it
 *Room* does most of the heavy lifting when it comes to managing the database, so there isn't much to this part of the code-base. The only reason the `local` area would require changes is to support different operations on the database, or to support new types of data (for example, if `Users` needed to be stored in the local database).
 
 ### remote
-The second method for storing/retrieving data is from a server. The classes in this directory reflect the data format of the server, along with providing utilities for retrieving data from the server and converting the remote format to and from the local format. Comparable to the functionality of *Room*, [*Retrofit*](https://square.github.io/retrofit/) is the library used to capture data from the remote database (through it’s REST API). However, a This directory consists of:
+The second method for storing/retrieving data is from a server. The classes in this directory reflect the data format of the server, along with providing utilities for retrieving data from the server and converting the remote format to and from the local format. Comparable to the functionality of *Room*, [*Retrofit*](https://square.github.io/retrofit/) is the library used to capture data from the remote database (through its REST API). However, a This directory consists of:
 Services: Services are the *Retrofit* equivalent to *Room*’s DAOs; they tell *Retrofit* how to query the remote server to get information. From there, *Retrofit* generates the actual code to query and parse the data.
 Interceptors: Interceptors act as the middle-person between *Retrofit* and the remote server. They inject things that *Retrofit* can’t do out of the box, such as authentication.
 `ConnectivityWatcher`: A utility to monitor the connection to the server.
@@ -74,10 +74,10 @@ The `util` directory is for all of the other miscellaneous utilities which don�
 ## External Resources
 We use many tools to power the application, none of which can be exhaustively described in this documentation. Below is a list of these tools, with some context on how we use them and tips that will be helpful when developing with them.
  - [`LiveData`](https://developer.android.com/topic/libraries/architecture/livedata)
-   - Often originate from the database, to allow data to be updated instantly elsewhere. When a a `LiveData` object is returned from the database, it will be automatically updated anytime a change is made to the database (for example, during a synchronization).
+   - Often originate from the database, to allow data to be updated instantly elsewhere. When a `LiveData` object is returned from the database, it will be automatically updated anytime a change is made to the database (for example, during a synchronization).
    - Gotchas:
       - In order for the UI to properly handle changes for more complicated containers (i.e. lists), special logic has to be added (i.e. `ListAdapter`s)
-      - `LiveData` from the database isn’t instant; the underlying data will be `null` until the database fulfils the request in order to avoid blocking calls to the database
+      - `LiveData` from the database isn’t instant; the underlying data will be `null` until the database fulfills the request in order to avoid blocking calls to the database
       - Be sure to register an `Observer` for the `onChanged` callback
  - [*Instabug*](https://instabug.com/)
    - A tool for tracking reported bugs and crashes within the application, and providing a direct line of feedback from users
@@ -90,7 +90,7 @@ We use many tools to power the application, none of which can be exhaustively de
  - [*CircleCI*](https://circleci.com/)
    - Our continuous integration platform which creates builds of the application and runs our tests against it any time a new pull request is submitted
  - [*timber*](https://github.com/JakeWharton/timber)
-   - A logging utilities that helps us debug issues that caused bugs in production
+   - A logging utility that helps us debug issues that caused bugs in production
  - [*Room Persistence Library*](https://developer.android.com/topic/libraries/architecture/room)
    - The interface that we use to manage and query the local SQL database
    - Gotchas:
